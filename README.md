@@ -25,3 +25,6 @@ Replace `data/customers.csv` with your survey/behaviour data using the same colu
 
 ## Note
 The bundled dataset is **synthetic** (for demonstration). Report results from real respondent data in your paper.
+
+## Live demo (HTML)
+Open `docs/index.html` in any browser (no install needed) — move the sliders to see the predicted churn probability, risk band and key drivers. Enable **GitHub Pages** (Settings → Pages → branch `main`, folder `/docs`) to host it online.

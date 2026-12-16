@@ -1,0 +1,40 @@
+column,description
+respondent_id,Serial number
+consent,Informed consent given
+age_group,Age group
+gender,Gender
+occupation,Occupation
+annual_income,Annual household income
+primary_bank_type,Type of bank where you hold your primary account
+digital_banking_experience,How long have you used digital banking (mobile app / net banking)?
+logins_per_month,"On average, how many times do you log in to your main bank's app/net banking in a month?"
+transactions_per_month,"On average, how many digital transactions"
+complaints_12m,How many complaints or service issues did you raise with your bank about digital services in the last 12 months?
+banking_apps_used,How many different banking apps do you actively use?
+uses_competitor_app,Do you also actively use another bank's or a neo-bank's app for regular banking?
+SQ1,Digital Service Quality: My bank's digital banking services are reliable and work as promised.
+SQ2,Digital Service Quality: Transactions on my bank's app/net banking are processed accurately and on time.
+SQ3,Digital Service Quality: My bank responds promptly when I need help through digital channels.
+SQ4,Digital Service Quality: My bank's customer support resolves my digital banking problems effectively.
+AU1,App Usability: My bank's app is easy to learn and use.
+AU2,App Usability: It is simple to find the features I need in the app.
+AU3,App Usability: The app's design and layout are clear and well organised.
+AU4,App Usability: I can complete banking tasks quickly using the app.
+TS1,Trust and Security: I feel safe when making transactions through my bank's digital channels.
+TS2,Trust and Security: I trust my bank to protect my personal and financial data.
+TS3,"Trust and Security: My bank provides adequate security features (e.g., OTP, biometric login, alerts)."
+TS4,Trust and Security: I believe my bank would handle an unauthorised transaction fairly and promptly.
+PV1,Perceived Value: The benefits of my bank's digital services are worth the charges I pay.
+PV2,"Perceived Value: Compared with other banks, my bank offers good value for its digital services."
+PV3,Perceived Value: Digital banking with my bank saves me time and effort.
+CS1,"Customer Satisfaction: Overall, I am satisfied with my bank's digital banking services."
+CS2,Customer Satisfaction: My bank's digital services meet my expectations.
+CS3,Customer Satisfaction: I am pleased with my decision to use digital banking with this bank.
+CS4,Customer Satisfaction: My experience with this bank's digital services has been better than I expected.
+SC1,Switching Cost: Moving my banking to another bank would take a lot of time and effort.
+SC2,"Switching Cost: I would lose benefits (rewards, linked auto-pay, UPI handle, etc.) if I switched banks."
+SC3,Switching Cost: It would be inconvenient to update all my linked payments and mandates if I switched.
+CI1,Churn Intention: I am considering switching to another bank's digital services in the next six months.
+CI2,Churn Intention: I would switch if another bank offered better digital banking services.
+CI3,Churn Intention: I am likely to reduce my use of my bank's digital channels in the near future.
+CI4,Churn Intention: I intend to stop using my main account/app with this bank.

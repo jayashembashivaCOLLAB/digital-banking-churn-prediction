@@ -322,32 +322,71 @@ push(table("F.1", "Compliance with capstone tasks", ["Capstone task", "Where add
 let words = 0;
 const countTxt = (el) => 0;
 
-// ---------------- FRONT MATTER ----------------
-const F = [];
-const center = (t, o = {}) => new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: o.before || 0, after: o.after === undefined ? 120 : o.after }, children: [new TextRun({ text: t, font: FONT, size: o.size || 24, bold: !!o.bold, color: o.color, italics: !!o.italics })] });
-const logo = new ImageRun({ type: "jpg", data: fs.readFileSync("logo.jpeg"), transformation: { width: 600, height: 110 }, altText: { title: "logo", description: "Institution header", name: "logo" } });
-F.push(new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 240 }, children: [logo] }));
-F.push(center("FINTECH APPLICATION IN FINANCE", { bold: true, size: 28, after: 60 }));
-F.push(center("CAPSTONE PROJECT", { bold: true, size: 28, after: 240 }));
-F.push(center("FINTECH ADOPTION, INNOVATION AND REGULATION: AN EMPIRICAL STUDY OF DIGITAL FINANCIAL SERVICES IN INDIA", { bold: true, size: 24, after: 360 }));
-F.push(center("Research Topic", { italics: true, after: 60 }));
-F.push(center("PREDICTING CUSTOMER CHURN INTENTION IN DIGITAL BANKING SERVICES: AN EMPIRICAL STUDY OF CUSTOMER BEHAVIOUR AND SERVICE EXPERIENCE", { bold: true, size: 30, after: 400 }));
-const cov = [["Student Name", "JAYASHEMBA S"], ["Register Number", "122501064"], ["Course Code and Name", "ME0100702 (Slot A) - FinTech Application in Finance"], ["Programme", "MBA"], ["Department", "Saveetha School of Management"], ["Academic Year / Batch", "2025-2027"], ["Guide", "______________________________"], ["Submission Date", "______________________________"]];
-F.push(new Table({ width: { size: 8000, type: WidthType.DXA }, columnWidths: [2800, 5200], alignment: AlignmentType.CENTER, rows: cov.map(([a, b]) => new TableRow({ children: [cell(a, 2800, { bold: true, fill: "D9E2F3", size: 22 }), cell(b, 5200, { size: 22 })] })) }));
-if (SIM) F.push(new Paragraph({ spacing: { before: 300 }, alignment: AlignmentType.CENTER, border: { top: { style: BorderStyle.SINGLE, size: 8, color: "444444", space: 4 }, bottom: { style: BorderStyle.SINGLE, size: 8, color: "444444", space: 4 }, left: { style: BorderStyle.SINGLE, size: 8, color: "444444", space: 4 }, right: { style: BorderStyle.SINGLE, size: 8, color: "444444", space: 4 } }, children: [new TextRun({ text: "AI-assisted research exercise. All analysis uses a simulated dataset (see Section 3.5).", font: FONT, size: 20, bold: true, color: "444444" })] }));
-
+// ---------------- FRONT MATTER (title, bonafide certificate, declaration in the institution's format) ----------------
+const TITLE = "Predicting Customer Churn Intention in Digital Banking Services: An Empirical Study of Customer Behaviour and Service Experience";
+const SUP = "DR ______________________";
+const cp = (runs, o = {}) => new Paragraph({ alignment: o.align || AlignmentType.CENTER, pageBreakBefore: o.pbb, spacing: { before: o.before || 0, after: o.after || 0, line: o.line, lineRule: o.line ? "auto" : undefined }, children: Array.isArray(runs) ? runs : [new TextRun({ text: runs, font: FONT, size: 24, bold: o.bold !== false, italics: !!o.italics })] });
+const logo1 = new ImageRun({ type: "png", data: fs.readFileSync("logo1.png"), transformation: { width: 282, height: 67 }, altText: { title: "SSM logo", description: "Saveetha School of Management logo", name: "logo1" } });
+const logo2 = new ImageRun({ type: "png", data: fs.readFileSync("logo2.png"), transformation: { width: 279, height: 61 }, altText: { title: "SIMATS logo", description: "Saveetha Institute of Medical and Technical Sciences logo", name: "logo2" } });
+const F = [
+  new Paragraph({ spacing: { after: 200 }, children: [logo2, tr("  "), logo1] }),
+  cp("", { before: 240, after: 80 }),
+  cp(`\u201C${TITLE}\u201D`, { before: 360, after: 80 }),
+  cp("A CAPSTONE PROJECT REPORT", { after: 360 }),
+  cp("Submitted in partial fulfilment of the requirements", { italics: true, after: 40 }),
+  cp("for the course of", { italics: true, after: 40 }),
+  cp("", { after: 40 }),
+  cp("ME0100702 \u2013 FinTech Application in Finance", { after: 40 }),
+  cp("to the award of the degree of", { italics: true }),
+  cp(""),
+  cp("MASTER OF BUSINESS ADMINISTRATION (M.B.A.)", { after: 40 }),
+  cp("", { after: 40 }),
+  cp("MBA 2025\u20132027", { after: 360 }),
+  cp("Submitted by", { after: 40 }),
+  cp("JAYASHEMBA S", { after: 280 }),
+  cp("122501064", { after: 280 }),
+  cp("Under the Supervision of", { after: 40 }),
+  cp("", { after: 40 }),
+  cp(SUP + ",", { line: 360 }),
+  cp("Professor, Saveetha School of Management,", { line: 360 }),
+  cp("", { after: 40 }),
+  cp("Saveetha Institute of Medical and Technical Sciences", { after: 40 }),
+  cp("Chennai \u2013 600071.", { after: 280 }),
+  cp("DECEMBER 2026"),
+];
+const instHead = (pbb) => [
+  cp("SAVEETHA SCHOOL OF MANAGEMENT", { pbb, after: 40 }),
+  cp("Saveetha Institute of Medical and Technical Sciences", { after: 40 }),
+  cp("Chennai \u2013 600071", { after: 280 }),
+  cp("", { after: 200 }), cp("", { after: 200 }),
+];
+const bold = (t) => new TextRun({ text: t, font: FONT, size: 24, bold: true });
 const front2 = [];
-front2.push(frontHead("Certificate"));
-front2.push(para("This is to certify that the Capstone Project report titled \"Predicting Customer Churn Intention in Digital Banking Services: An Empirical Study of Customer Behaviour and Service Experience\" submitted by JAYASHEMBA S (Register Number 122501064) in partial fulfilment of the requirements of the course ME0100702 - FinTech Application in Finance, MBA programme (2025-2027), is a bonafide record of work carried out under my guidance.", { before: 240, line: 420 }));
-front2.push(para("", { before: 600 }));
-front2.push(new Paragraph({ tabStops: [{ type: D.TabStopType.RIGHT, position: W }], spacing: { before: 800 }, children: [tr("Date: ____________"), tr("\tSignature of the Guide: ____________________")] }));
-front2.push(new Paragraph({ tabStops: [{ type: D.TabStopType.RIGHT, position: W }], spacing: { before: 600 }, children: [tr("Place: ____________"), tr("\tHead of the Department: ____________________")] }));
-front2.push(frontHead("Student Declaration"));
-front2.push(para(SIM ? "I hereby declare that this Capstone Project was prepared as an AI-assisted research exercise as instructed by my faculty. AI tools (Claude, by Anthropic) were used to help design the instrument, generate a simulated dataset, run the analysis and draft the report. The dataset is simulated, is clearly disclosed as such in Section 3.5, and is not presented as data collected from real respondents. All other sources and ideas used have been acknowledged. I understand that any academic misconduct will be dealt with in accordance with institutional regulations." : "I hereby declare that this Capstone Project is my original work, carried out in accordance with the guidance and requirements of the institution. All sources, data, ideas and materials used have been appropriately acknowledged. I confirm that the project does not contain plagiarised content, fabricated data or unauthorised work. I understand that any academic misconduct will be dealt with in accordance with institutional regulations.", { before: 240, line: 420 }));
-front2.push(para([B("Student Name: "), tr("JAYASHEMBA S")], { align: AlignmentType.LEFT, before: 480 }));
-front2.push(para([B("Register Number: "), tr("122501064")], { align: AlignmentType.LEFT }));
-front2.push(para([B("Date: "), tr("____________________")], { align: AlignmentType.LEFT, before: 240 }));
-front2.push(para([B("Signature: "), tr("____________________")], { align: AlignmentType.LEFT }));
+front2.push(...instHead(true));
+front2.push(cp("BONAFIDE CERTIFICATE", { after: 240, line: 360 }));
+front2.push(cp("", { after: 240, line: 360 }));
+front2.push(cp([bold(`This is to certify that the Capstone Project entitled \u201C${TITLE}\u201D has been carried out by JAYASHEMBA S (122501064) under the supervision of ${SUP} Professor, and is submitted in partial fulfilment of the requirements of the course FinTech Application in Finance - ME0100702 for the award of the degree of Master of Business Administration (M.B.A.), MBA 2025\u20132027, Saveetha School of Management, Chennai.`)], { align: AlignmentType.JUSTIFIED, after: 480, line: 360 }));
+const nob = { style: BorderStyle.NONE, size: 0, color: "FFFFFF" }, nobs = { top: nob, bottom: nob, left: nob, right: nob };
+const sc = (t, w) => new TableCell({ width: { size: w, type: WidthType.DXA }, borders: nobs, children: t.map((x) => new Paragraph({ spacing: { after: 80 }, children: [bold(x)] })) });
+front2.push(new Table({ width: { size: W, type: WidthType.DXA }, columnWidths: [4500, 4526], rows: [new TableRow({ children: [sc([""], 4500), sc([SUP, "Professor", "Saveetha School of Management", "Chennai \u2013 600071."], 4526)] })] }));
+front2.push(...instHead(true).map((p, i) => p).slice(0, 0));
+front2.push(cp("SAVEETHA SCHOOL OF MANAGEMENT", { pbb: true, after: 40 }));
+front2.push(cp("Saveetha Institute of Medical and Technical Sciences", { after: 40 }));
+front2.push(cp("Chennai \u2013 600071", { after: 280 }));
+front2.push(cp("", { after: 200 })); front2.push(cp("", { after: 200 }));
+front2.push(cp("DECLARATION", { after: 240, line: 360 }));
+front2.push(cp("", { after: 240, line: 360 }));
+const decl2 = SIM
+  ? "I declare that this report was prepared as an AI-assisted research exercise, as instructed by my faculty. The dataset used in this project is simulated; it is disclosed as such in Section 3.5 and is not presented as data collected from real respondents. All literature, software, websites and AI-assisted tools (Claude, by Anthropic) used in this project have been acknowledged in the report."
+  : "I declare that the primary dataset used in this project was collected through a structured questionnaire administered by me and that it has not been fabricated, falsified or copied from another student or any other source. All literature, software, websites and AI-assisted tools used in this project have been acknowledged in the report.";
+front2.push(cp([bold(`I, JAYASHEMBA S (122501064) a student of the MBA programme (2025\u20132027) at Saveetha School of Management, hereby declare that the Capstone Project Report entitled \u201C${TITLE}\u201D, submitted in partial fulfilment of the requirements of the course FinTech Application in Finance - ME0100702, is the result of my own work carried out under the guidance of ${SUP}, Professor.`)], { align: AlignmentType.JUSTIFIED, line: 360 }));
+front2.push(cp([bold(decl2)], { align: AlignmentType.JUSTIFIED, line: 360, after: 120 }));
+front2.push(cp([bold("I further declare that this report, or any part of it, has not been submitted earlier for the award of any other degree, diploma or course.")], { align: AlignmentType.JUSTIFIED, line: 360, after: 480 }));
+front2.push(cp([bold("Place: Chennai")], { align: AlignmentType.LEFT, after: 120 }));
+front2.push(cp([bold("Date:")], { align: AlignmentType.LEFT, after: 600 }));
+front2.push(cp([bold("Signature of the Student")], { align: AlignmentType.RIGHT }));
+front2.push(cp([new TextRun({ text: "JAYASHEMBA S", font: FONT, size: 24 })], { align: AlignmentType.RIGHT }));
+front2.push(cp([new TextRun({ text: "122501064", font: FONT, size: 24 })], { align: AlignmentType.RIGHT }));
 front2.push(frontHead("Acknowledgement"));
 front2.push(para("I express my sincere gratitude to my project guide for the guidance, encouragement and constructive feedback given throughout this capstone project. I thank the Head of the Department and the faculty of the Saveetha School of Management for providing the opportunity and academic environment to carry out this work. " + (SIM ? "I also acknowledge the use of an AI assistant (Claude, by Anthropic) for help with the research design, code, analysis and drafting, as part of this exercise on how AI can support research. Finally," : "I am grateful to all the respondents who took time to share their experience of digital banking, and to my family and friends who helped circulate the questionnaire. Finally,") + " I acknowledge the authors, institutions and regulators whose work is cited in this report.", { before: 240, line: 420 }));
 front2.push(para("JAYASHEMBA S", { align: AlignmentType.RIGHT, before: 480 }));
@@ -380,7 +419,7 @@ const doc = new Document({
       { id: "Heading2", name: "Heading 2", basedOn: "Normal", next: "Normal", quickFormat: true, run: { font: FONT, size: 26, bold: true }, paragraph: { spacing: { before: 240, after: 100 }, keepNext: true, outlineLevel: 1 } },
       { id: "Heading3", name: "Heading 3", basedOn: "Normal", next: "Normal", quickFormat: true, run: { font: FONT, size: 24, bold: true, italics: true }, paragraph: { spacing: { before: 160, after: 80 }, keepNext: true, outlineLevel: 2 } } ] },
   numbering: { config: [{ reference: "bul", levels: [{ level: 0, format: LevelFormat.BULLET, text: "•", alignment: AlignmentType.LEFT, style: { paragraph: { indent: { left: 720, hanging: 360 } } } }] }] },
-  sections: [mk(F, NumberFormat.DECIMAL, 1, false), mk([...front2, ...tocP, ...lotP, ...lofP, ...abP], NumberFormat.LOWER_ROMAN, 1), mk(M, NumberFormat.DECIMAL, 1)],
+  sections: [mk([...F, ...front2, ...tocP, ...lotP, ...lofP, ...abP], NumberFormat.DECIMAL, 1), mk(M, NumberFormat.DECIMAL, undefined)],
 });
 Packer.toBuffer(doc).then((b) => { fs.writeFileSync("Capstone_Report.docx", b); console.log("written", b.length); });
 module.exports = {};

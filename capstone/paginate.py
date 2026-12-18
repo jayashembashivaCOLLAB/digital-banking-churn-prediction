@@ -11,7 +11,7 @@ build()
 for it in range(2):
     P=texts(); e=json.load(open("entries.json"))
     start=max(i for i,p in enumerate(P,1) if "CHAPTER 1: INTRODUCTION" in p)
-    off=start-1; pages={}
+    off=0; pages={}
     for k in ("toc","tables","figures"):
         for x in e[k]:
             key=x.get("key"); txt=re.sub(r"\s+"," ",x["text"]).upper()

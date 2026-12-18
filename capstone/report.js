@@ -124,7 +124,7 @@ push(h2("4.1 Data Preparation and Reliability"));
 push(para(`${SIM ? "(Simulated data, see Section 3.5.) " : ""}The dataset has ${n} responses and ${Q.constructs.reduce((s, c) => s + c.items.length, 0)} scale items. All consent and screening conditions were met, there are no missing values, and all Likert responses lie between 1 and 5. Composite scores were computed as the mean of each construct's items. Reliability was assessed using Cronbach's alpha, with 0.70 as the usual minimum for research scales (Nunnally, 1978; Hair et al., 2019). As Table 4.1 shows, every construct exceeds this threshold (range ${f3(Math.min(...Object.values(al)))} to ${f3(Math.max(...Object.values(al)))}), so the scales are internally consistent.`));
 push(table("4.1", "Reliability and descriptive statistics of constructs", ["Construct", "Items", "Cronbach's α", "Mean", "SD", "Min", "Max"],
   Object.keys(Q.constructs.reduce((o, c) => ((o[c.code] = 1), o), {})).map((k) => [NAMES[k], String(Q.constructs.find((c) => c.code === k).items.length), f3(al[k]), f2(d[k][0]), f2(d[k][1]), f2(d[k][2]), f2(d[k][3])]),
-  [2626, 900, 1400, 1000, 1000, 1050, 1050]));
+  [2326, 900, 1750, 1000, 1000, 1025, 1025]));
 push(h2("4.2 Respondent Profile"));
 const dm = R.demo;
 const share = (o) => Object.entries(o).map(([k, v]) => `${k} (${pc(v)})`).join(", ");
@@ -163,7 +163,7 @@ push(table("4.6", "Summary of hypothesis tests", ["No.", "Hypothesis", "Statisti
 push(h2("4.7 Prediction of Churn Intention"));
 push(para(`To move from explanation to prediction, respondents with a churn-intention score of 3.0 or higher (${(R.pos_rate * 100).toFixed(1)}% of the sample) were classed as at risk. Eleven predictors (the six experience constructs, four behavioural measures and use of a competing app) were used to train a logistic regression and a random forest on 75% of the data, and evaluated on the remaining 25% as well as through five-fold cross-validation. Table 4.7 reports performance. ${R.ml_best} performed best on the hold-out set, with an AUC of ${f3(ml.auc)}, accuracy of ${f3(ml.acc)}, precision of ${f3(ml.prec)} and recall of ${f3(ml.rec)}. Cross-validated AUC values of about ${f2(ml.cv_auc)} suggest the model is useful but that single-split results should not be over-read given the modest sample.`));
 push(table("4.7", "Performance of churn-intention classifiers", ["Model", "Accuracy", "Precision", "Recall", "F1", "AUC", "5-fold CV AUC"],
-  Object.entries(R.ml).map(([k, v]) => [k, f3(v.acc), f3(v.prec), f3(v.rec), f3(v.f1), f3(v.auc), `${f3(v.cv_auc)} (±${f3(v.cv_sd)})`]), [2226, 1000, 1000, 900, 800, 800, 2300]));
+  Object.entries(R.ml).map(([k, v]) => [k, f3(v.acc), f3(v.prec), f3(v.rec), f3(v.f1), f3(v.auc), `${f3(v.cv_auc)} (±${f3(v.cv_sd)})`]), [1750, 1450, 1350, 1000, 800, 800, 1876]));
 const topImp = Object.entries(R.imp).slice(0, 3).map(([k]) => NAMES[k] || k.replace(/_/g, " ")).join(", ");
 push(para(`Permutation importance (Figure 4.10) shows that the most influential predictors are ${topImp}. This ordering matches the regression results and indicates that a bank can combine a short satisfaction pulse survey with transaction and login data to rank customers by risk. The model has been implemented as an interactive web calculator and a Python scoring script (${REPO}), which output a churn probability and a Low, Medium or High risk band with the main drivers for each customer.`));
 push(figRow([["4.9", "ROC curves (hold-out set)", "roc"]]));
@@ -280,7 +280,7 @@ const refs = [
   "Zeithaml, V. A., Parasuraman, A., & Malhotra, A. (2002). Service quality delivery through web sites: A critical review of extant knowledge. Journal of the Academy of Marketing Science, 30(4), 362-375.",
 ];
 push(chapter("References", "APA 7th Edition", "refs"));
-refs.sort((a, b) => a.localeCompare(b)).forEach((r) => M.push(new Paragraph({ alignment: AlignmentType.LEFT, spacing: { line: 300, after: 120 }, indent: { left: 720, hanging: 720 }, children: [tr(r, { size: 23 })] })));
+refs.sort((a, b) => a.localeCompare(b)).forEach((r) => M.push(new Paragraph({ alignment: AlignmentType.JUSTIFIED, spacing: { line: 300, after: 120 }, indent: { left: 720, hanging: 720 }, children: [tr(r, { size: 24 })] })));
 
 // ---------------- APPENDICES ----------------
 push(chapter("Appendices", "Supporting Material", "app"));
@@ -289,13 +289,13 @@ push(para("The questionnaire was administered through Google Forms (script: form
 push(h3("Section A: Consent and screening"));
 push(para("Informed consent (see Appendix B) and: Do you use mobile banking, net banking or a bank app at least once a month? (Yes / No; No ends the survey)."));
 push(h3("Section B: Respondent profile"));
-Q.demo.forEach(([k, t, o], i) => push(para(`Q${i + 1}. ${t} (${o.join(" / ")})`, { align: AlignmentType.LEFT, after: 60 })));
+Q.demo.forEach(([k, t, o], i) => push(para(`Q${i + 1}. ${t} (${o.join(" / ")})`, { after: 60 })));
 push(h3("Section C: Digital banking behaviour"));
-Q.behav.forEach(([k, t, o], i) => push(para(`Q${i + 7}. ${t}${o === "number" ? "" : " (" + o.join(" / ") + ")"}`, { align: AlignmentType.LEFT, after: 60 })));
+Q.behav.forEach(([k, t, o], i) => push(para(`Q${i + 7}. ${t}${o === "number" ? "" : " (" + o.join(" / ") + ")"}`, { after: 60 })));
 push(h3("Section D: Experience with your bank's digital services (1-5)"));
 let qn = 12;
 Q.constructs.forEach((c) => {
-  push(para([B(`${c.name} (${c.code})`), tr(` - ${c.source}`, { italics: true, size: 20 })], { align: AlignmentType.LEFT, after: 40, keepNext: true }));
+  push(para([B(`${c.name} (${c.code})`), tr(` - ${c.source}`, { italics: true, size: 24 })], { after: 40, keepNext: true }));
   push(table(`A.${Q.constructs.indexOf(c)+1}`, `${c.name} items`, ["Item", "Statement", "1", "2", "3", "4", "5"], c.items.map((t, i) => [`${c.code}${i + 1}`, t, "☐", "☐", "☐", "☐", "☐"]), [800, 5826, 480, 480, 480, 480, 480], { left: true }));
 });
 push(h2("Appendix B: Informed Consent Statement"));
@@ -324,10 +324,11 @@ const countTxt = (el) => 0;
 
 // ---------------- FRONT MATTER (title, bonafide certificate, declaration in the institution's format) ----------------
 const TITLE = "Predicting Customer Churn Intention in Digital Banking Services: An Empirical Study of Customer Behaviour and Service Experience";
-const SUP = "DR ______________________";
+const SUP = "DR E. NIRUPAMA";
+const SUP_T = "Dr E. NIRUPAMA";
 const cp = (runs, o = {}) => new Paragraph({ alignment: o.align || AlignmentType.CENTER, pageBreakBefore: o.pbb, spacing: { before: o.before || 0, after: o.after || 0, line: o.line, lineRule: o.line ? "auto" : undefined }, children: Array.isArray(runs) ? runs : [new TextRun({ text: runs, font: FONT, size: 24, bold: o.bold !== false, italics: !!o.italics })] });
-const logo1 = new ImageRun({ type: "png", data: fs.readFileSync("logo1.png"), transformation: { width: 282, height: 67 }, altText: { title: "SSM logo", description: "Saveetha School of Management logo", name: "logo1" } });
-const logo2 = new ImageRun({ type: "png", data: fs.readFileSync("logo2.png"), transformation: { width: 279, height: 61 }, altText: { title: "SIMATS logo", description: "Saveetha Institute of Medical and Technical Sciences logo", name: "logo2" } });
+const logo1 = new ImageRun({ type: "png", data: fs.readFileSync("logo1.png"), transformation: { width: 258, height: 61 }, altText: { title: "SSM logo", description: "Saveetha School of Management logo", name: "logo1" } });
+const logo2 = new ImageRun({ type: "png", data: fs.readFileSync("logo2.png"), transformation: { width: 256, height: 56 }, altText: { title: "SIMATS logo", description: "Saveetha Institute of Medical and Technical Sciences logo", name: "logo2" } });
 const F = [
   new Paragraph({ spacing: { after: 200 }, children: [logo2, tr("  "), logo1] }),
   cp("", { before: 240, after: 80 }),
@@ -365,10 +366,10 @@ const front2 = [];
 front2.push(...instHead(true));
 front2.push(cp("BONAFIDE CERTIFICATE", { after: 240, line: 360 }));
 front2.push(cp("", { after: 240, line: 360 }));
-front2.push(cp([bold(`This is to certify that the Capstone Project entitled \u201C${TITLE}\u201D has been carried out by JAYASHEMBA S (122501064) under the supervision of ${SUP} Professor, and is submitted in partial fulfilment of the requirements of the course FinTech Application in Finance - ME0100702 for the award of the degree of Master of Business Administration (M.B.A.), MBA 2025\u20132027, Saveetha School of Management, Chennai.`)], { align: AlignmentType.JUSTIFIED, after: 480, line: 360 }));
+front2.push(cp([bold(`This is to certify that the Capstone Project entitled \u201C${TITLE}\u201D has been carried out by JAYASHEMBA S (122501064) under the supervision of ${SUP_T} Professor, and is submitted in partial fulfilment of the requirements of the course FinTech Application in Finance - ME0100702 for the award of the degree of Master of Business Administration (M.B.A.), MBA 2025\u20132027, Saveetha School of Management, Chennai.`)], { align: AlignmentType.JUSTIFIED, after: 480, line: 360 }));
 const nob = { style: BorderStyle.NONE, size: 0, color: "FFFFFF" }, nobs = { top: nob, bottom: nob, left: nob, right: nob };
 const sc = (t, w) => new TableCell({ width: { size: w, type: WidthType.DXA }, borders: nobs, children: t.map((x) => new Paragraph({ spacing: { after: 80 }, children: [bold(x)] })) });
-front2.push(new Table({ width: { size: W, type: WidthType.DXA }, columnWidths: [4500, 4526], rows: [new TableRow({ children: [sc([""], 4500), sc([SUP, "Professor", "Saveetha School of Management", "Chennai \u2013 600071."], 4526)] })] }));
+front2.push(new Table({ width: { size: W, type: WidthType.DXA }, columnWidths: [4000, W - 4000], rows: [new TableRow({ children: [sc([""], 4000), sc([SUP_T, "Professor", "Saveetha School of Management", "Chennai \u2013 600071."], W - 4000)] })] }));
 front2.push(...instHead(true).map((p, i) => p).slice(0, 0));
 front2.push(cp("SAVEETHA SCHOOL OF MANAGEMENT", { pbb: true, after: 40 }));
 front2.push(cp("Saveetha Institute of Medical and Technical Sciences", { after: 40 }));
@@ -379,7 +380,7 @@ front2.push(cp("", { after: 240, line: 360 }));
 const decl2 = SIM
   ? "I declare that this report was prepared as an AI-assisted research exercise, as instructed by my faculty. The dataset used in this project is simulated; it is disclosed as such in Section 3.5 and is not presented as data collected from real respondents. All literature, software, websites and AI-assisted tools (Claude, by Anthropic) used in this project have been acknowledged in the report."
   : "I declare that the primary dataset used in this project was collected through a structured questionnaire administered by me and that it has not been fabricated, falsified or copied from another student or any other source. All literature, software, websites and AI-assisted tools used in this project have been acknowledged in the report.";
-front2.push(cp([bold(`I, JAYASHEMBA S (122501064) a student of the MBA programme (2025\u20132027) at Saveetha School of Management, hereby declare that the Capstone Project Report entitled \u201C${TITLE}\u201D, submitted in partial fulfilment of the requirements of the course FinTech Application in Finance - ME0100702, is the result of my own work carried out under the guidance of ${SUP}, Professor.`)], { align: AlignmentType.JUSTIFIED, line: 360 }));
+front2.push(cp([bold(`I, JAYASHEMBA S (122501064) a student of the MBA programme (2025\u20132027) at Saveetha School of Management, hereby declare that the Capstone Project Report entitled \u201C${TITLE}\u201D, submitted in partial fulfilment of the requirements of the course FinTech Application in Finance - ME0100702, is the result of my own work carried out under the guidance of ${SUP_T}, Professor.`)], { align: AlignmentType.JUSTIFIED, line: 360 }));
 front2.push(cp([bold(decl2)], { align: AlignmentType.JUSTIFIED, line: 360, after: 120 }));
 front2.push(cp([bold("I further declare that this report, or any part of it, has not been submitted earlier for the award of any other degree, diploma or course.")], { align: AlignmentType.JUSTIFIED, line: 360, after: 480 }));
 front2.push(cp([bold("Place: Chennai")], { align: AlignmentType.LEFT, after: 120 }));
@@ -388,7 +389,7 @@ front2.push(cp([bold("Signature of the Student")], { align: AlignmentType.RIGHT 
 front2.push(cp([new TextRun({ text: "JAYASHEMBA S", font: FONT, size: 24 })], { align: AlignmentType.RIGHT }));
 front2.push(cp([new TextRun({ text: "122501064", font: FONT, size: 24 })], { align: AlignmentType.RIGHT }));
 front2.push(frontHead("Acknowledgement"));
-front2.push(para("I express my sincere gratitude to my project guide for the guidance, encouragement and constructive feedback given throughout this capstone project. I thank the Head of the Department and the faculty of the Saveetha School of Management for providing the opportunity and academic environment to carry out this work. " + (SIM ? "I also acknowledge the use of an AI assistant (Claude, by Anthropic) for help with the research design, code, analysis and drafting, as part of this exercise on how AI can support research. Finally," : "I am grateful to all the respondents who took time to share their experience of digital banking, and to my family and friends who helped circulate the questionnaire. Finally,") + " I acknowledge the authors, institutions and regulators whose work is cited in this report.", { before: 240, line: 420 }));
+front2.push(para("I express my sincere gratitude to my project guide, Dr E. Nirupama, Professor, Saveetha School of Management, for the guidance, encouragement and constructive feedback given throughout this capstone project. I thank the Head of the Department and the faculty of the Saveetha School of Management for providing the opportunity and academic environment to carry out this work. " + (SIM ? "I also acknowledge the use of an AI assistant (Claude, by Anthropic) for help with the research design, code, analysis and drafting, as part of this exercise on how AI can support research. Finally," : "I am grateful to all the respondents who took time to share their experience of digital banking, and to my family and friends who helped circulate the questionnaire. Finally,") + " I acknowledge the authors, institutions and regulators whose work is cited in this report.", { before: 240, line: 420 }));
 front2.push(para("JAYASHEMBA S", { align: AlignmentType.RIGHT, before: 480 }));
 front2.push(frontHead("Executive Summary / Abstract"));
 front2.push(...paras([
@@ -396,8 +397,8 @@ front2.push(...paras([
   `${SIM ? "This AI-assisted research exercise analyses a simulated dataset of " + n + " cases that mirrors the questionnaire structure; findings demonstrate the method and are not evidence about real customers. The analysis" : "Analysis of " + n + " responses"} showed high scale reliability (Cronbach's alpha ${f3(Math.min(...Object.values(al)))} to ${f3(Math.max(...Object.values(al)))}). Regression analysis found that satisfaction is driven by service quality, app usability, trust and security and perceived value (R² = ${f3(r1.r2)}), and that churn intention is explained (R² = ${f3(r2.r2)}) mainly by ${sigCI.map((k) => NAMES[k]).join(", ")}. Churn intention did not differ significantly by gender${sig(R.anova_age.p) ? "" : ", age"}${sig(R.chi_bank.p) ? "" : " or bank type"}, where tested. A ${R.ml_best.toLowerCase()} classifier predicted at-risk customers with an AUC of ${f3(ml.auc)} and was implemented as a working prototype.`,
   "The report evaluates the risks, benefits and the regulatory framework (RBI authentication and customer-protection rules, the Integrated Ombudsman Scheme, the DPDP Act, 2023 and Rules, 2025, and CERT-In directions) and offers eight evidence-based recommendations with an implementation plan and KPIs.",
   ]));
-front2.push(para([B("Keywords: "), tr("customer churn, digital banking, service experience, satisfaction, trust, FinTech, India")], { align: AlignmentType.LEFT }));
-if (SIM) front2.push(para([tr("Note: all data in this report are simulated (Section 3.5); the report was prepared with AI assistance as a research exercise.", { color: "444444", size: 22, italics: true })]));
+front2.push(para([B("Keywords: "), tr("customer churn, digital banking, service experience, satisfaction, trust, FinTech, India")]));
+if (SIM) front2.push(para([tr("Note: all data in this report are simulated (Section 3.5); the report was prepared with AI assistance as a research exercise.", { color: "444444", size: 24, italics: true })]));
 
 // TOC and lists (use entries collected while building body)
 const tocP = [frontHead("Table of Contents")];
@@ -407,16 +408,16 @@ entries.tables.forEach((e) => lotP.push(listLine(e.text, e.key)));
 const lofP = [new Paragraph({ spacing: { before: 360, after: 200 }, alignment: AlignmentType.CENTER, children: [new TextRun({ text: "LIST OF FIGURES", font: FONT, size: 28, bold: true })] })];
 entries.figures.forEach((e) => lofP.push(listLine(e.text, e.key)));
 const abbr = [["AFA", "Additional Factor of Authentication"], ["ANOVA", "Analysis of Variance"], ["API", "Application Programming Interface"], ["AUC", "Area Under the ROC Curve"], ["CERT-In", "Indian Computer Emergency Response Team"], ["DPDP", "Digital Personal Data Protection"], ["IMPS", "Immediate Payment Service"], ["KPI", "Key Performance Indicator"], ["KYC", "Know Your Customer"], ["MeitY", "Ministry of Electronics and Information Technology"], ["NPCI", "National Payments Corporation of India"], ["OTP", "One-Time Password"], ["RBI", "Reserve Bank of India"], ["RegTech", "Regulatory Technology"], ["SDG", "Sustainable Development Goal"], ["TAM", "Technology Acceptance Model"], ["UPI", "Unified Payments Interface"], ["UTAUT", "Unified Theory of Acceptance and Use of Technology"], ["VIF", "Variance Inflation Factor"]];
-const abP = [frontHead("List of Abbreviations"), new Table({ width: { size: W, type: WidthType.DXA }, columnWidths: [2000, 7026], rows: abbr.map(([a, b]) => new TableRow({ children: [cell(a, 2000, { bold: true, size: 22 }), cell(b, 7026, { size: 22 })] })) })];
+const abP = [frontHead("List of Abbreviations"), new Table({ width: { size: W, type: WidthType.DXA }, columnWidths: [2000, W - 2000], rows: abbr.map(([a, b]) => new TableRow({ children: [cell(a, 2000, { bold: true, size: 24 }), cell(b, W - 2000, { size: 24 })] })) })];
 
-const footer = (fmt) => new Footer({ children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ children: [PageNumber.CURRENT], font: FONT, size: 20 })] })] });
-const mk = (children, fmt, start, pageNo = true) => ({ properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: 1440, bottom: 1440, left: 1440, right: 1440 }, pageNumbers: { start, formatType: fmt } } }, footers: pageNo ? { default: footer(fmt) } : undefined, children });
+const footer = (fmt) => new Footer({ children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ children: [PageNumber.CURRENT], font: FONT, size: 24 })] })] });
+const mk = (children, fmt, start, pageNo = true) => ({ properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: 1440, bottom: 1440, left: 2160, right: 1440 }, pageNumbers: { start, formatType: fmt } } }, footers: pageNo ? { default: footer(fmt) } : undefined, children });
 const doc = new Document({
   creator: "JAYASHEMBA S", title: "Predicting Customer Churn Intention in Digital Banking Services",
   styles: { default: { document: { run: { font: FONT, size: 24 } } },
     paragraphStyles: [
-      { id: "Heading1", name: "Heading 1", basedOn: "Normal", next: "Normal", quickFormat: true, run: { font: FONT, size: 30, bold: true }, paragraph: { spacing: { before: 0, after: 240 }, keepNext: true, outlineLevel: 0 } },
-      { id: "Heading2", name: "Heading 2", basedOn: "Normal", next: "Normal", quickFormat: true, run: { font: FONT, size: 26, bold: true }, paragraph: { spacing: { before: 240, after: 100 }, keepNext: true, outlineLevel: 1 } },
+      { id: "Heading1", name: "Heading 1", basedOn: "Normal", next: "Normal", quickFormat: true, run: { font: FONT, size: 28, bold: true }, paragraph: { spacing: { before: 0, after: 240 }, keepNext: true, outlineLevel: 0 } },
+      { id: "Heading2", name: "Heading 2", basedOn: "Normal", next: "Normal", quickFormat: true, run: { font: FONT, size: 24, bold: true }, paragraph: { spacing: { before: 240, after: 100 }, keepNext: true, outlineLevel: 1 } },
       { id: "Heading3", name: "Heading 3", basedOn: "Normal", next: "Normal", quickFormat: true, run: { font: FONT, size: 24, bold: true, italics: true }, paragraph: { spacing: { before: 160, after: 80 }, keepNext: true, outlineLevel: 2 } } ] },
   numbering: { config: [{ reference: "bul", levels: [{ level: 0, format: LevelFormat.BULLET, text: "•", alignment: AlignmentType.LEFT, style: { paragraph: { indent: { left: 720, hanging: 360 } } } }] }] },
   sections: [mk([...F, ...front2, ...tocP, ...lotP, ...lofP, ...abP], NumberFormat.DECIMAL, 1), mk(M, NumberFormat.DECIMAL, undefined)],

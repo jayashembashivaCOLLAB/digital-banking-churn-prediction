@@ -16,7 +16,7 @@ for it in range(2):
         for x in e[k]:
             key=x.get("key"); txt=re.sub(r"\s+"," ",x["text"]).upper()
             hits=[i for i,p in enumerate(P,1) if txt in p and i>=start]
-            if hits: pages[key]=hits[-1]-off
+            if hits: pages[key]=hits[0]-off
             else: print("NOT FOUND:",x["text"])
     json.dump(pages,open("pages.json","w")); build()
 print("pdf pages",len(texts())-1,"main starts at pdf page",start)

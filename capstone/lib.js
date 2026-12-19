@@ -69,7 +69,7 @@ function table(num, title, head, rows, widths, o = {}) {
   if (o.note) out.push(new Paragraph({ spacing: { after: 160 }, children: [new TextRun({ text: o.note, font: FONT, size: 24, italics: true })] }));
   return out;
 }
-const RATIO = { age: 450 / 660, bank: 450 / 660, occ: 450 / 660, inc: 450 / 660, means: 450 / 660, churncat: 450 / 660, corr: 585 / 720, beta: 450 / 660, roc: 540 / 630, importance: 480 / 720 };
+const RATIO = { framework: 4.0 / 5.7, age: 450 / 660, bank: 450 / 660, occ: 450 / 660, inc: 450 / 660, means: 450 / 660, churncat: 450 / 660, corr: 585 / 720, beta: 450 / 660, roc: 540 / 630, importance: 480 / 720 };
 function img(name, w) {
   return new ImageRun({ type: "png", data: fs.readFileSync(`figures/${name}.png`), transformation: { width: w, height: Math.round(w * RATIO[name]) }, altText: { title: name, description: name, name } });
 }

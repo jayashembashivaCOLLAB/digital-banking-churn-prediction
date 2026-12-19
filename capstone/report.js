@@ -71,7 +71,29 @@ push(h2("2.5 Churn Prediction"));
 push(para("Churn prediction applies statistical and machine-learning models to identify customers likely to leave. Logistic regression remains a benchmark because it is transparent, while tree-based ensembles often improve accuracy on non-linear patterns (Verbeke et al., 2012). Most prediction research uses transactional or billing records. Survey-based service-experience measures add attitudes that behavioural logs cannot capture, such as trust and perceived value, and can be combined with behaviour data to produce explainable risk scores. This study uses both and tests two models."));
 push(h2("2.6 Research Gap and Conceptual Framework"));
 push(para("Prior work typically studies either attitudes (satisfaction, trust) or behaviour (usage, attrition) in isolation, and rarely turns the findings into a deployable prediction tool for Indian digital banking customers. The conceptual framework used here proposes that four service-experience antecedents (Service Quality, App Usability, Trust & Security, Perceived Value) raise Customer Satisfaction; satisfaction, trust and switching costs reduce Churn Intention; and customer behaviour (usage, complaints, competing apps) provides additional signals for prediction. Demographic factors are tested as moderators of difference."));
-push(para([B("Conceptual model: "), tr("Service Quality, App Usability, Trust & Security, Perceived Value → Satisfaction → Churn Intention; Trust & Security and Switching Cost → Churn Intention; behavioural variables (logins, transactions, complaints, competing app) → Churn Intention (prediction).")], { }));
+push(para("Figure 2.1 shows the conceptual framework that guides the study. The left-hand block contains the four service-experience antecedents. Each is hypothesised to raise Customer Satisfaction (H1 to H4). Satisfaction is expected to reduce Churn Intention (H5). Trust & Security is also expected to reduce churn intention directly (H6), because security concerns can prompt a customer to leave even when other aspects of the service are satisfactory. Switching Cost is a barrier that reduces churn intention (H7), whereas the number of complaints a customer has raised is a behavioural signal expected to increase it (H8). Finally, demographic characteristics (age, gender and type of bank) are tested for differences in churn intention (H9 to H11), and all experience and behaviour variables are combined in a prediction model that classifies customers as at risk or not."));
+push(fig("2.1", "Conceptual framework of the study", "framework", 535));
+push(h2("2.7 Hypothesis Development"));
+push(para("The hypotheses follow directly from the framework and the literature reviewed above. Each is stated in the direction that theory predicts. Table 2.1 summarises the path, expected sign and theoretical support."));
+push(h3("Antecedents of satisfaction (H1 to H4)"));
+push(para("Service quality is a well-established antecedent of satisfaction and of favourable behavioural intentions (Parasuraman et al., 2005; Zeithaml et al., 1996). When digital services are reliable, accurate and responsive, customers' experience confirms or exceeds their expectations, which raises satisfaction (Oliver, 1980). H1 therefore proposes a positive effect of service quality on satisfaction. TAM and UTAUT show that ease of use shapes how people evaluate a technology (Davis, 1989; Venkatesh et al., 2003), so H2 proposes that app usability raises satisfaction. Trust reduces perceived risk and increases confidence in online transactions (Gefen et al., 2003), so H3 proposes that trust and security raise satisfaction. Perceived value, the trade-off between what customers receive and what they give up (Zeithaml, 1988; Sweeney & Soutar, 2001), is expected in H4 to increase satisfaction."));
+push(h3("Drivers of churn intention (H5 to H8)"));
+push(para("Satisfied customers are more likely to stay (Anderson & Sullivan, 1993; Bhattacherjee, 2001), and dissatisfaction is a primary push factor in switching decisions (Bansal et al., 2005), so H5 proposes a negative effect of satisfaction on churn intention. Because trust protects the relationship when customers weigh the risk of staying, H6 proposes a direct negative effect of trust and security on churn intention in addition to its indirect effect through satisfaction. Switching barriers keep customers with a provider (Jones et al., 2000), so H7 expects higher switching cost to reduce churn intention. Service failures and the need to complain are among the most common triggers of switching in service industries (Keaveney, 1995), so H8 expects customers who have raised more complaints to show higher churn intention."));
+push(h3("Demographic differences (H9 to H11)"));
+push(para("Evidence on whether age, gender and type of bank change the intention to leave is mixed, and the framework gives no strong directional prediction. H9 to H11 are therefore exploratory and non-directional: they test whether churn intention differs across age groups, between men and women, and by bank type. If they do not, retention should be targeted by experience and behaviour and not by demographics."));
+push(table("2.1", "Hypotheses, expected direction and theoretical support", ["No.", "Path", "Sign", "Theoretical support"], [
+  ["H1", "Service Quality → Satisfaction", "+", "Oliver (1980); Parasuraman et al. (2005); Zeithaml et al. (1996)"],
+  ["H2", "App Usability → Satisfaction", "+", "Davis (1989); Venkatesh et al. (2003)"],
+  ["H3", "Trust & Security → Satisfaction", "+", "Gefen et al. (2003)"],
+  ["H4", "Perceived Value → Satisfaction", "+", "Zeithaml (1988); Sweeney & Soutar (2001)"],
+  ["H5", "Satisfaction → Churn Intention", "-", "Anderson & Sullivan (1993); Bhattacherjee (2001); Bansal et al. (2005)"],
+  ["H6", "Trust & Security → Churn Intention", "-", "Gefen et al. (2003)"],
+  ["H7", "Switching Cost → Churn Intention", "-", "Jones et al. (2000); Bansal et al. (2005)"],
+  ["H8", "Complaints raised → Churn Intention", "+", "Keaveney (1995)"],
+  ["H9", "Age group → Churn Intention", "differs", "Exploratory"],
+  ["H10", "Gender → Churn Intention", "differs", "Exploratory"],
+  ["H11", "Bank type → Churn category", "differs", "Exploratory"],
+], [800, 3300, 900, 4026], { left: true }));
 
 // ---------------- CHAPTER 3 ----------------
 push(chapter("Chapter 3", "Objectives, Hypotheses, Scope and Research Methodology", "ch3"));
@@ -85,7 +107,7 @@ push(bullets([
   "To evaluate the risk, regulatory and data-protection implications and propose practical recommendations with an implementation plan.",
 ]));
 push(h2("3.2 Hypotheses"));
-push(para("Based on the literature review, the following hypotheses are tested at the 5% significance level (Table 3.1)."));
+push(para("Based on the conceptual framework (Figure 2.1) and the hypothesis development in Section 2.7, the following hypotheses are tested at the 5% significance level (Table 3.1), together with the technique used for each."));
 push(table("3.1", "Research hypotheses", ["No.", "Hypothesis", "Technique"], [
   ["H1-H4", "Service quality, app usability, trust and security and perceived value each positively affect satisfaction", "Multiple regression"],
   ["H5", "Satisfaction negatively affects churn intention", "Multiple regression"],
